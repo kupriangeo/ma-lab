@@ -6,8 +6,8 @@ import {
   valuation,
   simulate,
   ppa,
-} from "./model.js";
-import { SOURCES, CONVENTIONS, REVIEW_DATE, sourceLink } from "./sources.js";
+} from "./model.js?v=en-20261130";
+import { SOURCES, CONVENTIONS, REVIEW_DATE, sourceLink } from "./sources.js?v=en-20261130";
 const $ = (id) => document.getElementById(id),
   n = (x, d = 1) =>
     Number.isFinite(x)

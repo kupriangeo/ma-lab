@@ -8,9 +8,9 @@ import {
   normalize,
   valuation,
   simulate,
-} from "./model.js";
-import { SOURCES, CONVENTIONS, REVIEW_DATE, sourceLink } from "./sources.js";
-import { setupResearch, renderResearch } from "./research-ui.js";
+} from "./model.js?v=en-20261130";
+import { SOURCES, CONVENTIONS, REVIEW_DATE, sourceLink } from "./sources.js?v=en-20261130";
+import { setupResearch, renderResearch } from "./research-ui.js?v=en-20261130";
 const $ = (id) => document.getElementById(id),
   fmt = (n, d = 1) =>
     n.toLocaleString("en-US", {
