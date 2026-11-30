@@ -1,6 +1,6 @@
 # M&A Lab · Research Edition v2
 
-An explainable merger laboratory connecting earnings, purchase accounting, intrinsic value and execution risk. Russian UI, synthetic SaaS acquisition Meridian / Orbit, no build dependencies or API keys.
+An explainable merger laboratory connecting earnings, purchase accounting, intrinsic value and execution risk. English UI, synthetic SaaS acquisition Meridian / Orbit, no build dependencies or API keys.
 
 [Live demo](https://kupriangeo.github.io/ma-lab/) · [Source code](https://github.com/kupriangeo/ma-lab)
 
@@ -8,14 +8,14 @@ An explainable merger laboratory connecting earnings, purchase accounting, intri
 
 ```sh
 node --test model.test.mjs
-python3 -m http.server 4173 
+python3 -m http.server 4173
 ```
 
 Open http://localhost:4173. Node 18+ is required for tests; Python 3 serves static files. GitHub Pages publishes the repository root from `main`. No build step or server runtime is needed. In Settings → Pages, select Deploy from a branch → main → / (root). The `.nojekyll` file disables Jekyll processing.
 
 ## Demo for a technical / finance reviewer
 
-1. Open **«Показать ловушку EPS»**: EPS in year 3 rises about 8.1%, while the original acquirer shareholders lose about $1,407m in modeled intrinsic value.
+1. Open **Show the EPS trap**: EPS in year 3 rises about 8.1%, while the original acquirer shareholders lose about $1,407m in modeled intrinsic value.
 2. Inspect the standalone FCFF forecast, terminal reinvestment and the share of EV from terminal value.
 3. Change tax basis in PPA: accounting EPS stays unchanged under the stated deferred-tax convention, but the cash shield and DCF change.
 4. Run 1,000 reproducible execution scenarios. Change WACC; observe stale risk results being invalidated.

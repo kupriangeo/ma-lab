@@ -1,37 +1,37 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f6f6f6" />
     <meta
       name="description"
-      content="M&A Lab — интерактивная лаборатория сделок. Исследуйте EPS, структуру финансирования и границы сделки."
+      content="M&A Lab — an interactive merger laboratory. Explore EPS, financing, valuation and deal break-even thresholds."
     />
-    <title>M&A Lab — Анатомия сделки</title>
+    <title>M&A Lab — Anatomy of a deal</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <aside class="rail">
-      <a class="brand" href="#" aria-label="M&A Lab — главная"
+      <a class="brand" href="#" aria-label="M&A Lab — home"
         ><span class="brand-symbol">m<span>∧</span></span
         ><span>M&A<span class="brand-light"> LAB</span></span></a
       >
       <div class="rail-label">DEAL WORKSPACE</div>
       <nav>
-        <a class="active" href="#lab"><span>◈</span> Лаборатория</a
-        ><a href="#sensitivity"><span>▦</span> Карта условий</a
+        <a class="active" href="#lab"><span>◈</span> Deal lab</a
+        ><a href="#sensitivity"><span>▦</span> Sensitivity</a
         ><a href="#scenarios"
-          ><span>⑂</span> Сценарии <small id="count">0</small></a
-        ><a href="#value"><span>◇</span> Стоимость</a
-        ><a href="#accounting"><span>▤</span> Структура и PPA</a
-        ><a href="#risk"><span>◷</span> Риск исполнения</a
-        ><a href="#sources"><span>≡</span> Источники</a
-        ><button id="methodBtn"><span>≡</span> Методология</button>
+          ><span>⑂</span> Scenarios <small id="count">0</small></a
+        ><a href="#value"><span>◇</span> Valuation</a
+        ><a href="#accounting"><span>▤</span> Structure & PPA</a
+        ><a href="#risk"><span>◷</span> Execution risk</a
+        ><a href="#sources"><span>≡</span> Sources</a
+        ><button id="methodBtn"><span>≡</span> Methodology</button>
       </nav>
       <div class="rail-bottom">
         <div class="orbital">◌</div>
-        <p>Хорошая сделка<br />начинается с вопросов.</p>
+        <p>A good deal<br />starts with questions.</p>
         <span>RESEARCH EDITION · v2.0</span>
       </div>
     </aside>
@@ -39,81 +39,81 @@
       <header>
         <div class="breadcrumbs">
           Workspace <span>/</span> Software & cloud <span>/</span>
-          <b>Новая сделка</b>
+          <b>New deal</b>
         </div>
-        <button id="exportBtn" class="quiet">Экспорт модели</button>
+        <button id="exportBtn" class="quiet">Export model</button>
       </header>
       <main id="lab">
         <section class="page-heading">
           <div>
             <div class="eyebrow">THE DEAL, EXPLAINED</div>
-            <h1>Анатомия сделки<span>.</span></h1>
-            <p>От прибыли на акцию — к стоимости, риску и доказательствам.</p>
+            <h1>Anatomy of a deal<span>.</span></h1>
+            <p>From earnings per share to value, risk and evidence.</p>
           </div>
           <div class="demo-badge">
-            Учебный кейс <span>Синтетические данные · USD</span>
+            Learning case <span>Synthetic data · USD</span>
           </div>
         </section>
         <section class="deal-strip">
           <div class="company">
             <div class="company-logo meridian">m.</div>
             <div>
-              <span class="overline">ПОКУПАТЕЛЬ</span>
+              <span class="overline">ACQUIRER</span>
               <h2>Meridian <small>MRDN</small></h2>
               <p>Enterprise cloud platform</p>
             </div>
             <div class="company-stat">
-              <strong id="buyerCap"></strong><span>Капитализация</span>
+              <strong id="buyerCap"></strong><span>Market cap</span>
             </div>
           </div>
           <div class="deal-join">+</div>
           <div class="company">
             <div class="company-logo orbit">o</div>
             <div>
-              <span class="overline">ЦЕЛЬ</span>
+              <span class="overline">TARGET</span>
               <h2>Orbit <small>ORBT</small></h2>
               <p>Workflow & collaboration</p>
             </div>
             <div class="company-stat">
-              <strong id="targetCap"></strong><span>Капитализация</span>
+              <strong id="targetCap"></strong><span>Market cap</span>
             </div>
           </div>
-          <button class="text-button" id="dataBtn">Исходные данные</button>
+          <button class="text-button" id="dataBtn">Company inputs</button>
         </section>
         <div class="lab-layout">
           <section class="panel controls">
             <div class="panel-title">
-              <h2>Конструктор сделки</h2>
-              <button id="resetBtn" class="text-button">Сбросить</button>
+              <h2>Deal builder</h2>
+              <button id="resetBtn" class="text-button">Reset</button>
             </div>
             <div id="primaryControls"></div>
             <div class="funding-label">
-              <h3>Структура оплаты</h3>
+              <h3>Consideration mix</h3>
               <span>100%</span>
             </div>
             <div class="funding-bar" id="fundingBar"></div>
             <div id="fundingControls"></div>
             <div class="cash-line">
-              <span><i class="dot cash"></i>Собственные деньги</span
+              <span><i class="dot cash"></i>Acquirer cash</span
               ><strong id="cashPct"></strong>
             </div>
             <div id="fundingNote" class="hint"></div>
             <details class="advanced">
-              <summary>Операционные допущения</summary>
+              <summary>Operating assumptions</summary>
               <div id="advancedControls"></div>
             </details>
-            <button class="primary" id="saveBtn">Сохранить сценарий</button>
-            <p class="local-note">Сценарии сохраняются в этом браузере</p>
+            <button class="primary" id="saveBtn">Save scenario</button>
+            <p class="local-note">Scenarios are saved in this browser</p>
           </section>
           <div class="results">
             <section class="verdict panel">
               <div class="verdict-top">
-                <span class="eyebrow">МОДЕЛЬНЫЙ BASIC EPS</span>
-                <div class="segmented" aria-label="Год модели">
+                <span class="eyebrow">MODELED BASIC EPS</span>
+                <div class="segmented" aria-label="Model year">
                   <button data-year="1" class="selected" aria-pressed="true">
-                    Год 1</button
-                  ><button data-year="2" aria-pressed="false">Год 2</button
-                  ><button data-year="3" aria-pressed="false">Год 3</button
+                    Year 1</button
+                  ><button data-year="2" aria-pressed="false">Year 2</button
+                  ><button data-year="3" aria-pressed="false">Year 3</button
                   ><button data-year="4" aria-pressed="false">4</button
                   ><button data-year="5" aria-pressed="false">5</button>
                 </div>
@@ -125,53 +125,53 @@
                 </div>
                 <div class="eps-comparison">
                   <div>
-                    <span>EPS до сделки</span><strong id="beforeEPS"></strong>
+                    <span>Standalone EPS</span><strong id="beforeEPS"></strong>
                   </div>
                   <span class="comparison-line"></span>
                   <div>
-                    <span>EPS после сделки</span><strong id="afterEPS"></strong>
+                    <span>Pro forma EPS</span><strong id="afterEPS"></strong>
                   </div>
                 </div>
               </div>
               <p id="explanation"></p>
               <div class="verdict-footer">
-                <span>Рост EPS ≠ создание стоимости</span
+                <span>EPS growth ≠ value creation</span
                 ><button class="text-button" id="formulaBtn">
-                  Как это рассчитано?
+                  How is this calculated?
                 </button>
               </div>
             </section>
             <div class="metric-grid">
               <section class="panel metric">
-                <span>Цена покупки капитала</span
+                <span>Equity purchase price</span
                 ><strong id="dealPrice"></strong
                 ><small id="premiumLabel"></small>
               </section>
               <section class="panel metric threshold">
                 <span
-                  >Предел цены по EPS
+                  >EPS price ceiling
                   <b
-                    title="Максимальная цена покупки без снижения EPS при выбранных допущениях"
+                    title="Maximum purchase price without EPS dilution under the selected assumptions"
                     >ⓘ</b
                   ></span
                 ><strong id="maxPrice"></strong><small id="headroom"></small>
               </section>
               <section class="panel metric">
-                <span>Новых акций</span><strong id="newShares"></strong
+                <span>New shares issued</span><strong id="newShares"></strong
                 ><small id="dilution"></small>
               </section>
             </div>
             <section class="panel bridge-panel">
               <div class="panel-title">
                 <div>
-                  <h2>Из чего складывается EPS</h2>
-                  <p>Каждый эффект можно проследить до формулы</p>
+                  <h2>The EPS bridge</h2>
+                  <p>Trace every effect back to its formula</p>
                 </div>
-                <span class="unit">USD / акция</span>
+                <span class="unit">USD / share</span>
               </div>
               <div id="bridge"></div>
               <div class="bridge-total">
-                <span>EPS после сделки</span><strong id="bridgeTotal"></strong>
+                <span>Pro forma EPS</span><strong id="bridgeTotal"></strong>
               </div>
             </section>
           </div>
@@ -180,34 +180,32 @@
           <div class="panel-title">
             <div>
               <div class="eyebrow">FIND THE EDGE</div>
-              <h2>Где проходит граница сделки?</h2>
+              <h2>Where is the deal's break-even point?</h2>
               <p>
-                Премия к цене цели × ставка по новому долгу. Нажмите на ячейку,
-                чтобы применить условия.
+                Target premium × new-debt interest rate. Select a cell to apply
+                its assumptions.
               </p>
             </div>
             <span class="unit" id="heatYear"></span>
           </div>
           <div class="sensitivity-layout">
             <div class="heat-wrap">
-              <div class="axis-label">ПРЕМИЯ К РЫНОЧНОЙ ЦЕНЕ ЦЕЛИ</div>
+              <div class="axis-label">PREMIUM TO TARGET MARKET PRICE</div>
               <div id="heatmap"></div>
               <div class="legend">
-                <span><i class="negative-swatch"></i>Снижение EPS</span
-                ><span><i class="positive-swatch"></i>Рост EPS</span
-                ><span>Обводка: текущие условия</span>
+                <span><i class="negative-swatch"></i>EPS dilution</span
+                ><span><i class="positive-swatch"></i>EPS accretion</span
+                ><span>Outline: current assumptions</span>
               </div>
             </div>
             <aside class="insight">
-              <span class="eyebrow">ОБРАТНЫЙ РАСЧЁТ</span>
-              <h3>Сколько можно<br />заплатить?</h3>
+              <span class="eyebrow">REVERSE THE MODEL</span>
+              <h3>How much can<br />you pay?</h3>
               <strong id="maxPremium"></strong>
               <p id="thresholdText"></p>
               <button id="applyBoundary" class="outline">
-                Проверить границу</button
-              ><small
-                >Граница по EPS, а не оценка справедливой стоимости.</small
-              >
+                Apply break-even</button
+              ><small>An EPS threshold, not a fair-value estimate.</small>
             </aside>
           </div>
         </section>
@@ -216,40 +214,38 @@
           <div class="panel-title">
             <div>
               <div class="eyebrow">CHALLENGE YOUR ASSUMPTIONS</div>
-              <h2>А если всё пойдёт иначе?</h2>
+              <h2>What if the deal goes off plan?</h2>
               <p>
-                Стресс-тест заменяет текущие условия выбранным набором
-                допущений.
+                A stress test replaces the current inputs with the selected
+                assumptions.
               </p>
             </div>
           </div>
           <div class="stress-grid">
             <button class="stress" data-stress="base">
               <span class="stress-icon">◉</span>
-              <h3>Базовая сделка</h3>
-              <p>Исходные условия и плановая реализация синергий.</p>
-              <span class="stress-link">Применить сценарий</span></button
+              <h3>Base case</h3>
+              <p>Original assumptions and planned synergy realization.</p>
+              <span class="stress-link">Apply scenario</span></button
             ><button class="stress" data-stress="delay">
               <span class="stress-icon">◷</span>
-              <h3>Синергии опаздывают</h3>
+              <h3>Delayed synergies</h3>
               <p>
-                В первый год реализуется 20% синергий. Интеграция обходится
-                вдвое дороже.
+                Only 20% of synergies are realized in year 1. Integration costs
+                double.
               </p>
-              <span class="stress-link">Применить сценарий</span></button
+              <span class="stress-link">Apply scenario</span></button
             ><button class="stress" data-stress="shock">
               <span class="stress-icon">ϟ</span>
-              <h3>Дорогие деньги</h3>
-              <p>Ставка по долгу 11%. NOPAT цели падает на 25%.</p>
-              <span class="stress-link">Применить сценарий</span>
+              <h3>Expensive debt</h3>
+              <p>Debt interest rises to 11%. Target NOPAT falls by 25%.</p>
+              <span class="stress-link">Apply scenario</span>
             </button>
           </div>
           <div class="panel saved-panel">
             <div class="panel-title">
-              <h2>Ваши сценарии</h2>
-              <button id="shareBtn" class="text-button">
-                Скопировать ссылку на модель
-              </button>
+              <h2>Your scenarios</h2>
+              <button id="shareBtn" class="text-button">Copy model link</button>
             </div>
             <div id="saved"></div>
           </div>
@@ -258,11 +254,11 @@
         <footer>
           <span class="footer-brand">M&A LAB</span>
           <p>
-            Research edition · 100% капитала · Полный год после закрытия · Все
-            суммы в млн USD
+            Research edition · 100% equity acquisition · Full year after closing
+            · All amounts in USD millions
           </p>
           <button class="text-button" id="footerMethod">
-            Допущения и ограничения
+            Assumptions & limitations
           </button>
         </footer>
       </main>
@@ -271,7 +267,7 @@
     <dialog id="modal">
       <div class="dialog-head">
         <h2 id="modalTitle"></h2>
-        <button id="closeModal" aria-label="Закрыть">×</button>
+        <button id="closeModal" aria-label="Close">×</button>
       </div>
       <div id="modalBody"></div>
     </dialog>

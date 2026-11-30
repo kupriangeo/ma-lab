@@ -132,21 +132,21 @@ export function validate(s) {
       s[k] < lo ||
       s[k] > hi
     )
-      throw Error(`Недопустимое значение: ${k} (${lo}–${hi})`);
+      throw Error(`Invalid value: ${k} (${lo}–${hi})`);
   if (s.stock + s.debt > 100 + 1e-8)
-    throw Error("Акции + долг не могут превышать 100%");
+    throw Error("Stock + debt cannot exceed 100%");
   for (const k of INTEGERS)
-    if (!Number.isInteger(s[k])) throw Error(`${k}: требуется целое число`);
+    if (!Number.isInteger(s[k])) throw Error(`${k}: must be an integer`);
   if (s.wacc <= s.terminalGrowth)
-    throw Error("WACC должен быть выше terminal growth");
+    throw Error("WACC must exceed terminal growth");
   if (s.targetGrowth > s.targetROIC || s.terminalGrowth > s.terminalROIC)
-    throw Error("Рост не может превышать ROIC при реинвестировании до 100%");
-  if (s.riskLow > s.riskMode || s.riskMode > s.riskHigh)
-    throw Error("Для риска нужно: минимум ≤ мода ≤ максимум");
-  if (targetNOPAT(s) <= 0)
     throw Error(
-      "Операционная прибыль цели после налога должна быть положительной",
+      "Growth cannot exceed ROIC when reinvestment is capped at 100%",
     );
+  if (s.riskLow > s.riskMode || s.riskMode > s.riskHigh)
+    throw Error("Risk inputs require: minimum ≤ mode ≤ maximum");
+  if (targetNOPAT(s) <= 0)
+    throw Error("Target after-tax operating profit must be positive");
   return s;
 }
 export function normalize(input) {
@@ -214,11 +214,11 @@ export function ppa(
 export function calculate(s, year = 1, priceOverride) {
   validate(s);
   if (!Number.isInteger(year) || year < 1 || year > 20)
-    throw Error("Год должен быть от 1 до 20");
+    throw Error("Year must be between 1 and 20");
   const price =
     priceOverride ?? s.targetPrice * s.targetShares * (1 + s.premium / 100);
   if (!Number.isFinite(price) || price < 0)
-    throw Error("Цена должна быть неотрицательной");
+    throw Error("Price must be nonnegative");
   const stockFunding = (price * s.stock) / 100,
     debtFunding = (price * s.debt) / 100,
     cashFunding = price * Math.max(0, 1 - (s.stock + s.debt) / 100),
@@ -255,57 +255,52 @@ export function calculate(s, year = 1, priceOverride) {
     adjustedEPS = (ni + integration + fees + amort) / shares;
   const definitions = [
     [
-      "Прибыль Orbit",
+      "Orbit earnings",
       target,
-      "NOPAT − проценты по сохранённому долгу после налога + доход на сохранённые деньги после налога.",
+      "NOPAT − after-tax interest on retained debt + after-tax income on retained cash.",
       "D1",
     ],
     [
-      "Экономия затрат",
+      "Cost savings",
       syn.cost * t,
-      "Run-rate экономии × доля реализации × execution × (1 − налог).",
+      "Run-rate savings × realization rate × execution × (1 − tax).",
       "D1",
     ],
     [
-      "Прибыль от выручки",
+      "Revenue synergy earnings",
       syn.revenue * t,
-      "Дополнительная выручка × contribution margin × доля реализации × execution × (1 − налог).",
+      "Incremental revenue × contribution margin × realization rate × execution × (1 − tax).",
       "M2",
     ],
     [
-      "Диссинергии",
+      "Dis-synergies",
       -syn.dis * t,
-      "Ежегодные потери EBIT × (1 − налог). Не снижаются вместе с execution.",
+      "Annual EBIT losses × (1 − tax). They do not decrease with execution.",
       "M2",
     ],
     [
-      "Проценты по долгу",
+      "Debt interest",
       -interest,
-      "Новый долг × ставка × (1 − налог × доступность щита).",
+      "New debt × rate × (1 − tax × shield availability).",
       "W1",
     ],
     [
-      "Упущенный доход",
+      "Foregone cash income",
       -foregone,
-      "(Деньги на покупку + advisory fees) × cash yield × (1 − налог).",
+      "(Acquisition cash + advisory fees) × cash yield × (1 − tax).",
       "W1",
     ],
-    [
-      "Интеграция",
-      -integration,
-      "Разовые расходы первого года × (1 − налог).",
-      "W1",
-    ],
+    ["Integration", -integration, "One-time year 1 costs × (1 − tax).", "W1"],
     [
       "Advisory fees",
       -fees,
-      "Расходы на сделку × (1 − налог × вычитаемая доля), только год 1.",
+      "Transaction costs × (1 − tax × deductible fraction), in year 1 only.",
       "I3",
     ],
     [
       "PPA: D&A",
       -amort,
-      "D&A − текущий налоговый щит − высвобождение DTL. Оба налоговых эффекта суммарно равны D&A × ставку налога.",
+      "D&A − current tax shield − DTL release. The two tax effects together equal D&A × tax rate.",
       "I12",
     ],
   ];
@@ -317,11 +312,11 @@ export function calculate(s, year = 1, priceOverride) {
     source,
   }));
   bridge.push({
-    name: "Новые акции",
+    name: "New shares",
     amount: null,
     value: s.buyerNI / shares - standalone,
     formula:
-      "Прибыль покупателя / итоговые акции − прибыль покупателя / исходные акции.",
+      "Acquirer earnings / post-deal shares − acquirer earnings / original shares.",
     source: "I33",
   });
   const buyerEBIT =
@@ -492,13 +487,13 @@ export function triangular(u, lo, mode, hi) {
 export function simulate(s, year = 1, count = 1000, seed = 20261130) {
   validate(s);
   if (!Number.isInteger(count) || count < 10 || count > 10000)
-    throw Error("Число прогонов 10–10000");
+    throw Error("Number of simulations must be 10–10,000");
   if (
     s.delay + s.riskDelay > 10 ||
     s.integration * (1 + s.riskOverrun / 100) > 1500
   )
     throw Error(
-      "Диапазон риска выходит за пределы модели: задержка ≤ 10 лет, интеграция ≤ 1500",
+      "Risk range exceeds model limits: delay ≤ 10 years, integration ≤ 1500",
     );
   const random = rng(seed),
     rows = [];
